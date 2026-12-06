@@ -4,6 +4,8 @@
 
 A live dashboard built on the [CoinGecko Onchain API](https://docs.coingecko.com/). Built for the [Superteam Long Tail hackathon](https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data/) (Analytics, Data & Media track), December 2026.
 
+**Live demo:** https://thanhduongle239-ux.github.io/solana-launchpad-survival/
+
 ## The headline (real numbers, 6 Dec 2026)
 
 > **92.5% of the pump.fun pools still trading are less than a day old — and 26.5% of them already hold $0.**
