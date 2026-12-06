@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Launchpad Survival Study — How many tokens stay alive?</title>
+<meta name="description" content="Of all the tokens launched on Solana launchpads, how many still have real liquidity after 7 and 30 days? A live study built on CoinGecko Onchain API data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div>
+      <div class="eyebrow">SOLANA &middot; LONG TAIL HACKATHON &middot; ANALYTICS, DATA &amp; MEDIA</div>
+      <h1>Launchpad Survival Study</h1>
+      <p class="sub">Of every token launched on Solana&rsquo;s launchpads, how many still have real liquidity after 7 and 30 days — and which launchpad&rsquo;s tokens survive best?</p>
+    </div>
+    <div class="livebox">
+      <span class="livedot" id="liveDot"></span>
+      <span id="liveLabel">Loading live data&hellip;</span>
+      <div class="gen" id="generatedAt"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="headline" id="headline">
+    <div class="headline-kicker">THE HEADLINE</div>
+    <h2 id="headlineText">Loading the numbers&hellip;</h2>
+    <p id="headlineSub"></p>
+    <div class="statrow" id="statRow"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h3 id="chartTitle">Persistence profile — how old are the pools still trading?</h3>
+        <p class="muted">Each bar is 100% of one launchpad&rsquo;s pools that are still trading. A bar that is almost all red turns its tokens over within a day; a bar with a long green tail has tokens that keep trading for weeks.</p>
+      </div>
+      <div class="toggle" id="chartToggle" style="display:none" role="group" aria-label="Liquidity threshold">
+        <button id="btn1k" class="toggle-btn active" type="button">&ge; $1,000</button>
+        <button id="btn10k" class="toggle-btn" type="button">&ge; $10,000</button>
+      </div>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div id="chartLegend" class="legend"></div>
+    <p class="muted small" id="chartNote"></p>
+  </section>
+
+  <section class="card">
+    <h3>Launchpad comparison</h3>
+    <p class="muted">One row per launchpad. &ldquo;Sampled&rdquo; is the number of pools the free API surfaced for that launchpad (see methodology). Liquidity is the pool&rsquo;s own reserve; the leaderboard below adds up liquidity across all of a token&rsquo;s pools.</p>
+    <div class="tablewrap">
+      <table id="compareTable">
+        <thead>
+          <tr>
+            <th>Launchpad</th>
+            <th class="num">Pools sampled</th>
+            <th class="num">Median liquidity</th>
+            <th class="num">&ge; $1k</th>
+            <th class="num">&ge; $10k</th>
+            <th class="num">Median age</th>
+            <th class="num">$0 liquidity</th>
+            <th class="num">Median 24h chg</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Survivor leaderboard</h3>
+    <p class="muted">Tokens at least 7 days old holding the most total liquidity right now (summed across every pool for the token — a graduated pump.fun token&rsquo;s liquidity lives in its Raydium pool, not the bonding curve). Price change is since launch, from the token&rsquo;s oldest pool&rsquo;s daily candles (shown only when at least 2 daily candles exist).</p>
+    <div class="tablewrap">
+      <table id="leaderTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Token</th>
+            <th>Launchpad</th>
+            <th class="num">Age</th>
+            <th class="num">Total liquidity</th>
+            <th class="num">Price since launch</th>
+            <th class="num">24h volume</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Just launched <span class="livepill">LIVE</span></h3>
+    <p class="muted">The newest Solana pools, fetched live from the CoinGecko Onchain API when you open this page. Most of these will be gone within days — that is the point of this study.</p>
+    <div id="freshList" class="fresh"></div>
+    <p class="muted small" id="freshNote"></p>
+  </section>
+
+  <section class="card method">
+    <h3>Methodology — read this before quoting a number</h3>
+    <div id="methodText"></div>
+    <ul class="method-list">
+      <li><strong>Survival is defined as:</strong> a pool (or token) still holding at least $1,000 — and, separately, at least $10,000 — of liquidity (reserve in USD) at the age shown.</li>
+      <li><strong>Age</strong> is the pool&rsquo;s creation time (<code>pool_created_at</code> from the API) measured against the fetch time.</li>
+      <li><strong>Launchpad</strong> is the DEX the pool was found on (pump.fun, Raydium LaunchLab, Moonshot, Boop.fun, Meteora DBC, Heaven, Moonit, Bags.fm).</li>
+      <li><strong>Total liquidity</strong> for a token sums <code>reserve_in_usd</code> across every pool for that token, so a token that graduated from pump.fun to Raydium is credited with its Raydium liquidity.</li>
+      <li><strong>Price since launch</strong> uses the token&rsquo;s oldest pool&rsquo;s daily OHLCV candles: first close to latest close.</li>
+      <li><strong>What this snapshot is:</strong> <span id="methodMode"></span></li>
+      <li><strong>What would make it a census:</strong> the CoinGecko Analyst key unlocks the onchain <em>megafilter</em> endpoint, which can filter pools by creation-date window and return every pool in a 7-day or 30-day cohort. Run <code>COINGECKO_API_KEY=… node scripts/fetch-data.mjs</code> to replace this snapshot with full-cohort data. The dashboard code already supports it.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> — CoinGecko Onchain API (free tier: api.geckoterminal.com; Pro: pro-api.coingecko.com). Solana onchain pool data, refreshed live in your browser.</p>
+    <p>Built for the <a href="https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data/" target="_blank" rel="noopener">Superteam Long Tail hackathon</a> (Analytics, Data &amp; Media track), Dec 2026. Source: <a href="https://github.com/thanhduongle239-ux/solana-launchpad-survival" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p class="muted small">Not financial advice. Liquidity and prices move fast; a pool alive now can be dead in an hour. Figures are computed from the API responses listed in the repo (<code>data/snapshot.json</code>, <code>data/pools.json</code>) — nothing here is invented.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
