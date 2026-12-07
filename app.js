@@ -4,13 +4,17 @@
 // Onchain API free tier (api.geckoterminal.com) in the browser, cached 10 min.
 // No API key is needed or used in the browser. No placeholder data anywhere.
 //
-// HONESTY NOTE (keyless mode): the free API surfaces only pools with recent
-// trading activity, so a cohort survival rate computed from it would be biased
+// HONESTY NOTE: the free API surfaces only pools with recent trading
+// activity, so a cohort survival rate computed from it would be biased
 // upward and would rise with age — wrong. This dashboard therefore shows the
-// PERSISTENCE PROFILE (how old the pools still trading on each launchpad are)
-// in keyless mode. When the snapshot is a megafilter census (mode
-// "keyed-cohorts", made with an Analyst key), the same page renders the true
-// survival curves instead — see renderChart().
+// PERSISTENCE PROFILE (how old the pools still trading on each launchpad are).
+// The Analyst key's megafilter was supposed to unlock true survival curves,
+// but it was VERIFIED 7 Dec 2026 to ignore creation-date filters, so the
+// keyed snapshot is a persistence profile too — the survival-curve renderer
+// below is retained for reference only and no snapshot uses it.
+// Display names are filtered: bidi/control characters are stripped and any
+// name containing a slur or hate term is skipped at render time (see
+// isBlockedName); raw data in data/pools.json is untouched.
 
 const GT = "https://api.geckoterminal.com/api/v2";
 const SNAPSHOT_URL = "data/snapshot.json";
@@ -53,6 +57,23 @@ function launchpadsSorted() {
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Display filter (mirrors scripts/survivors.mjs): strip bidi/control
+// characters and skip any name containing a slur or hate term. The raw data
+// is never altered — the name is only withheld from the page.
+const BLOCKED_TERMS = new Set([
+  "nigger", "nigga", "faggot", "faggots", "fagot",
+  "kike", "kikes", "chink", "chinks", "spic", "spics",
+  "wetback", "raghead", "coon", "coons", "darky", "gook", "gooks",
+  "towelhead", "dyke", "tranny",
+]);
+function displayName(s) {
+  return String(s || "").replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cs}]/gu, "").trim();
+}
+function isBlockedName(name) {
+  const words = String(name || "").toLowerCase().replace(/[^a-z]+/g, " ").split(" ").filter(Boolean);
+  return words.some((w) => BLOCKED_TERMS.has(w) || w.startsWith("nigg"));
 }
 
 function renderHeadline() {
@@ -110,7 +131,9 @@ function renderCompare() {
 
 function renderLeaders() {
   const tb = document.querySelector("#leaderTable tbody");
-  const leaders = (snapshot.leaders || []).slice(0, 15);
+  const leaders = (snapshot.leaders || [])
+    .filter((t) => !isBlockedName(displayName(t.name)))
+    .slice(0, 15);
   tb.innerHTML = leaders.map((t, i) => {
     const chg = t.priceChangeSinceLaunchPct;
     const chgHtml = chg === null || chg === undefined
@@ -119,7 +142,7 @@ function renderLeaders() {
     const shortAddr = t.baseTokenAddress ? t.baseTokenAddress.slice(0, 4) + "…" + t.baseTokenAddress.slice(-4) : "";
     return `<tr>
       <td class="num">${i + 1}</td>
-      <td><strong>${escapeHtml(t.name || "Unknown")}</strong><br><span class="muted small">${shortAddr}</span></td>
+      <td><strong>${escapeHtml(displayName(t.name) || "Unknown")}</strong><br><span class="muted small">${shortAddr}</span></td>
       <td><span class="pill">${escapeHtml(t.launchpadLabel || t.launchpad || "")}</span></td>
       <td class="num">${fmtAge(t.ageDays)}</td>
       <td class="num"><strong>${fmtUsd(t.totalLiquidityUsd)}</strong><br><span class="muted small">pool ${fmtUsd(t.poolLiquidityUsd)}</span></td>
@@ -175,13 +198,20 @@ function renderPersistenceBars(box, legend, note) {
   legend.innerHTML = BUCKETS.map((b) =>
     `<span><i style="background:${BUCKET_COLORS[b]}"></i>${BUCKET_LABELS[b]}</span>`
   ).join("") + `<span class="muted">Right number = share of the launchpad's active pools older than 7 days.</span>`;
-  note.textContent =
-    `Each bar is 100% of that launchpad's pools still trading (the sample the free API surfaces). ` +
-    `A bar that is almost all red turns its tokens over within a day; a bar with a long green tail has tokens that keep trading. ` +
-    `This is a persistence profile, not a cohort survival rate — the free API cannot enumerate every launch, so the definitive survival curves need the Analyst key's megafilter (see methodology).`;
+  const keyed = snapshot.mode && String(snapshot.mode).startsWith("keyed");
+  note.textContent = keyed
+    ? `Each bar is 100% of that launchpad's pools still trading (live pools returned by the CoinGecko Pro megafilter, snapshot ${new Date(snapshot.generatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}). ` +
+      `A bar that is almost all red turns its tokens over within a day; a bar with a long green tail has tokens that keep trading. ` +
+      `This is a persistence profile, not a cohort survival rate — verified 7 Dec 2026, the megafilter ignores creation-date filters, so it cannot enumerate a true 7/30-day launch census (see methodology).`
+    : `Each bar is 100% of that launchpad's pools still trading (the sample the free API surfaces). ` +
+      `A bar that is almost all red turns its tokens over within a day; a bar with a long green tail has tokens that keep trading. ` +
+      `This is a persistence profile, not a cohort survival rate — the free API cannot enumerate every launch, so the definitive survival curves need the Analyst key's megafilter (see methodology).`;
 }
 
 function renderSurvivalCurve(box, legend, note) {
+  // Retained for reference only. The megafilter was verified 7 Dec 2026 to
+  // ignore creation-date filters, so no snapshot uses mode "keyed-cohorts"
+  // and this renderer is not reached. It is kept so the intent stays visible.
   // Keyed census mode: byAge buckets ARE the true cohort survival rates.
   const key = threshold === 1000 ? "pctAbove1k" : "pctAbove10k";
   const lps = launchpadsSorted()
@@ -263,11 +293,12 @@ async function liveRefresh() {
 
 function renderFresh(items, source) {
   $("#liveLabel").textContent = source === "live" ? "Live · CoinGecko Onchain API" : "Snapshot · CoinGecko Onchain API";
-  if (!items.length) { $("#freshList").innerHTML = `<p class="muted">No fresh pools returned.</p>`; return; }
-  $("#freshList").innerHTML = items.map((t) => {
+  const shown = (items || []).filter((t) => !isBlockedName(displayName(t.name)));
+  if (!shown.length) { $("#freshList").innerHTML = `<p class="muted">No fresh pools returned.</p>`; return; }
+  $("#freshList").innerHTML = shown.map((t) => {
     const ageMin = t.created ? Math.max(0, Math.round((Date.now() - Date.parse(t.created)) / 60000)) : null;
     return `<div class="fresh-item">
-      <div class="n">${escapeHtml(t.name)}</div>
+      <div class="n">${escapeHtml(displayName(t.name))}</div>
       <div class="m">launched ${ageMin === null ? "?" : ageMin + " min ago"} · liquidity ${fmtUsd(t.liq)}${t.price ? " · price $" + t.price.toPrecision(3) : ""}</div>
     </div>`;
   }).join("");
