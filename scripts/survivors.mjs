@@ -21,6 +21,21 @@ function cleanName(s) {
 }
 function bare(id) { return String(id || "").replace(/^solana_/, ""); }
 
+// Display filter: never show a token name containing a slur or hate term.
+// Checked on the cleaned name, word by word. A blocked candidate is logged
+// by token address only — the blocked name itself is never printed or stored
+// in the leaderboard. Raw data in data/pools.json is untouched.
+const BLOCKED_TERMS = new Set([
+  "nigger", "nigga", "faggot", "faggots", "fagot",
+  "kike", "kikes", "chink", "chinks", "spic", "spics",
+  "wetback", "raghead", "coon", "coons", "darky", "gook", "gooks",
+  "towelhead", "dyke", "tranny",
+]);
+function isBlockedName(name) {
+  const words = String(name || "").toLowerCase().replace(/[^a-z]+/g, " ").split(" ").filter(Boolean);
+  return words.some((w) => BLOCKED_TERMS.has(w) || w.startsWith("nigg"));
+}
+
 async function getJSON(url) {
   for (let attempt = 1; attempt <= 4; attempt++) {
     const res = await fetch(url);
@@ -54,7 +69,12 @@ const leaders = [];
 for (const p of candidates) {
   if (seenTokens.has(p.baseTokenAddress)) continue;
   seenTokens.add(p.baseTokenAddress);
-  console.log(`enrich ${cleanName(p.name)} (${p.launchpadLabel}, ${p.age.toFixed(0)}d, pool $${Math.round(p.reserveUsd).toLocaleString()})...`);
+  const cleaned = cleanName(p.name);
+  if (isBlockedName(cleaned)) {
+    console.log(`skip blocked name (token ${p.baseTokenAddress.slice(0, 6)}…, ${p.launchpadLabel}, ${p.age.toFixed(0)}d) — excluded from display, raw data untouched`);
+    continue;
+  }
+  console.log(`enrich ${cleaned} (${p.launchpadLabel}, ${p.age.toFixed(0)}d, pool $${Math.round(p.reserveUsd).toLocaleString()})...`);
   try {
     const tj = await getJSON(`${GT}/networks/${NETWORK}/tokens/${p.baseTokenAddress}/pools?page=1`);
     const tpools = tj.data || [];
