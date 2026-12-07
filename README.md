@@ -8,10 +8,10 @@ A live dashboard built on the [CoinGecko Onchain API](https://docs.coingecko.com
 
 ## The headline (real numbers, 7 Dec 2026)
 
-> **95.5% of the pump.fun pools still trading are less than a day old — and 1.5% of them already hold $0.**
-> Moonshot is the outlier: its active pools average **9 days** old, none sit at $0, and its median liquidity is **$5,011** — versus $1,382 on pump.fun.
+> **100% of the pump.fun pools still trading are less than a day old — and 0% of them already hold $0.**
+> Moonshot is the outlier: its active pools average **10 days** old, none sit at $0, and its median liquidity is **$5,017** — versus $1,387 on pump.fun.
 
-Across all 1,081 sampled pools, the median age is 0.4 days and 29.6% already hold $0 liquidity. Meteora DBC is the harshest: all of its active pools are under a day old and 79.5% hold $0 (Bags.fm is nearly as harsh: 77% at $0).
+Across all 1,082 sampled pools, the median age is 13 hours and 30% already hold $0 liquidity. Meteora DBC is the harshest: all of its active pools are under a day old and 87.5% hold $0 (Bags.fm is nearly as harsh: 75% at $0).
 
 These numbers are computed from live CoinGecko Onchain API responses — see `data/snapshot.json` and `data/pools.json`. Nothing here is invented.
 
@@ -27,6 +27,10 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000 (or the `npx serve` URL). The page shows the committed snapshot immediately, then live-refreshes the "Just launched" feed from the CoinGecko Onchain API in your browser (cached 10 minutes).
+
+## Demo video
+
+The 2-minute-34-second demo is a narrated screen walkthrough of the live dashboard above (headline → persistence chart → comparison table → survivor leaderboard → Just-launched feed → methodology). It is recorded, not mocked up: `node scripts/record-demo.mjs` drives the real dashboard in headless Chromium (Playwright video capture), narration is `video/narration.txt` (English, TTS), and `video/demo.mp4` is the mixed result. Upload `video/demo.mp4` to Loom or YouTube for the submission link.
 
 ## Refresh the data
 
@@ -73,7 +77,7 @@ The entire study is Solana onchain data: every pool, price, and liquidity figure
 - **Launchpad** is the DEX the pool was found on.
 - **Total liquidity** for a token sums `reserve_in_usd` across every pool for that token.
 - **Price since launch** uses the token's oldest pool's daily OHLCV candles: first close to latest close. It is shown only when at least 2 daily candles exist (a pool younger than a day has a single partial candle, so no change can be measured).
-- **What this snapshot is — and is not (7 Dec 2026, Analyst key).** The snapshot is 1,081 live pools across 7 launchpads, returned by the CoinGecko Onchain Pro megafilter endpoint. It is a **persistence profile**, not a census: on 7 Dec 2026 we verified that the megafilter ignores creation-date filters — requests for pools created in the 7-day window (29 Nov–1 Dec) and the 30-day window (6–8 Nov), using both `pool_created_at_gt/lt` and `gte/lte`, both returned pools created minutes ago instead. So no true 7/30-day survival curve can be computed from this endpoint, and this dashboard does not claim one. What it shows honestly is how old the pools still trading on each launchpad are, and how much liquidity they hold. (The original 6 Dec 2026 snapshot was a keyless free-tier sample of 1,112 pools with the same honest framing; the keyed refresh keeps the framing because the endpoint limitation turned out to apply to the keyed path too.)
+- **What this snapshot is — and is not (7 Dec 2026, Analyst key).** The snapshot is 1,082 live pools across 7 launchpads, returned by the CoinGecko Onchain Pro megafilter endpoint. It is a **persistence profile**, not a census: on 7 Dec 2026 we verified that the megafilter ignores creation-date filters — requests for pools created in the 7-day window (29 Nov–1 Dec) and the 30-day window (6–8 Nov), using both `pool_created_at_gt/lt` and `gte/lte`, both returned pools created minutes ago instead. So no true 7/30-day survival curve can be computed from this endpoint, and this dashboard does not claim one. What it shows honestly is how old the pools still trading on each launchpad are, and how much liquidity they hold. (The original 6 Dec 2026 snapshot was a keyless free-tier sample of 1,112 pools with the same honest framing; the keyed refresh keeps the framing because the endpoint limitation turned out to apply to the keyed path too.)
 - **Display names.** Token names are shown with Unicode bidi/control characters stripped, and names containing slurs or hate terms are excluded from display. The raw pool data in `data/pools.json` is unaltered.
 - **What would make it a census.** A source that can actually enumerate every pool launched in a date window. The megafilter cannot do that (see above), so this study reports the persistence profile and says so — a survival rate computed from live pools would be biased and would be wrong.
 
