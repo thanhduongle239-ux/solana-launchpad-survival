@@ -9,13 +9,17 @@
 //     ranks, it cannot enumerate every launch. The snapshot records the sample
 //     size and the methodology note in the dashboard says so plainly.
 //  2. KEYED (COINGECKO_API_KEY set, Analyst plan): uses the Pro Onchain API
-//     (pro-api.coingecko.com) megafilter endpoint to pull FULL launch cohorts
-//     by pool creation date (7-day and 30-day windows), which is the definitive
-//     census the free tier cannot do. Run: COINGECKO_API_KEY=xxx node scripts/fetch-data.mjs
+//     (pro-api.coingecko.com) megafilter endpoint, which returns live pools per
+//     launchpad. VERIFIED 7 Dec 2026: megafilter IGNORES creation-date filters
+//     (pool_created_at_gt/lt and gte/lte both tested — both returned pools
+//     created minutes ago instead of the requested windows), so it CANNOT
+//     produce a true 7/30-day launch census. The keyed snapshot is therefore
+//     also a persistence profile of live pools, not a census. The dashboard
+//     says so plainly. Run: COINGECKO_API_KEY=xxx node scripts/fetch-data.mjs
 //
 // Usage:
 //   node scripts/fetch-data.mjs            (keyless, writes data/snapshot.json + data/pools.json)
-//   COINGECKO_API_KEY=xxx node scripts/fetch-data.mjs   (keyed megafilter cohorts)
+//   COINGECKO_API_KEY=xxx node scripts/fetch-data.mjs   (keyed megafilter, live pools)
 //   node scripts/fetch-data.mjs --keyless  (force keyless even if a key is set)
 //
 // Never commit a real key. The key is read from the environment only.
@@ -124,10 +128,11 @@ async function fetchNewPoolsKeyless() {
 }
 
 // ---------------------------------------------------------------------------
-// KEYED: full launch cohorts via the Pro Onchain megafilter (Analyst plan)
-// Filters pools by creation-date window, per launchpad. This is the census
-// the free tier cannot do (free list endpoints cap at ~200 pools per DEX and
-// surface only pools with recent activity).
+// KEYED: live pools via the Pro Onchain megafilter (Analyst plan).
+// Creation-date filters are REQUESTED (pool_created_at_gt/lt) but the endpoint
+// was verified 7 Dec 2026 to ignore them, so this returns live pools per
+// launchpad, NOT the requested cohorts. The snapshot mode is therefore
+// "keyed-persistence" (persistence profile), never "keyed-cohorts".
 // Docs: https://docs.coingecko.com/reference/pools-megafilter
 // ---------------------------------------------------------------------------
 async function fetchCohortKeyed(launchpad, fromISO, toISO) {
@@ -276,19 +281,20 @@ function launchpadStats(pools, now) {
 async function main() {
   const now = Date.now();
   const nowISO = new Date(now).toISOString();
-  console.log(`Mode: ${KEYED ? "KEYED (Pro megafilter cohorts)" : "KEYLESS (free-tier sample)"}`);
+  console.log(`Mode: ${KEYED ? "KEYED (Pro megafilter, live pools — persistence profile)" : "KEYLESS (free-tier sample)"}`);
   console.log(`Fetched at: ${nowISO}`);
 
   let pools = [];
-  let cohorts = null;
+  let requestedWindows = null;
 
   if (KEYED) {
-    // Full cohorts: pools created 7 days ago and 30 days ago, per launchpad.
+    // Requested windows (the endpoint ignores them — verified 7 Dec 2026):
+    // pools created 7 days ago and 30 days ago, per launchpad.
     const d7from = new Date(now - 8 * 86400000).toISOString();
     const d7to = new Date(now - 6 * 86400000).toISOString();
     const d30from = new Date(now - 31 * 86400000).toISOString();
     const d30to = new Date(now - 29 * 86400000).toISOString();
-    cohorts = { window7d: { from: d7from, to: d7to }, window30d: { from: d30from, to: d30to } };
+    requestedWindows = { window7d: { from: d7from, to: d7to }, window30d: { from: d30from, to: d30to } };
     for (const lp of LAUNCHPADS) {
       console.log(`megafilter ${lp.label} 7d cohort...`);
       const c7 = await fetchCohortKeyed(lp, d7from, d7to);
@@ -358,14 +364,15 @@ async function main() {
 
   const snapshot = {
     generatedAt: nowISO,
-    mode: KEYED ? "keyed-cohorts" : "keyless-sample",
+    mode: KEYED ? "keyed-persistence" : "keyless-sample",
     source: KEYED
-      ? "CoinGecko Onchain API (Pro, pro-api.coingecko.com) — megafilter, full launch cohorts"
+      ? "CoinGecko Onchain API (Pro, pro-api.coingecko.com) — megafilter, live pools (creation-date filters ignored — verified 7 Dec 2026)"
       : "CoinGecko Onchain API free tier (api.geckoterminal.com) — DEX pools sample, 10 pages per launchpad",
     network: "solana",
-    cohorts: cohorts,
+    requestedWindows,
+    cohortsHonored: false,
     methodology: KEYED
-      ? "Full census: every pool created in the 7-day window (6–8 days ago) and the 30-day window (29–31 days ago) per launchpad, via megafilter. Survival = share of that cohort still holding liquidity above the threshold now."
+      ? "Keyed snapshot: live pools returned by the CoinGecko Onchain Pro megafilter endpoint. This is a persistence profile, NOT a full launch census. Verified 7 Dec 2026: the megafilter endpoint ignores creation-date filters — requests for pools created in the 7-day and 30-day windows (both pool_created_at_gt/lt and gte/lte) returned pools created minutes ago instead. So no true 7/30-day survival curve can be computed from this endpoint, and this dashboard does not claim one. What the snapshot DOES show honestly is the persistence profile: how old the pools still trading on each launchpad are, and how much liquidity they hold. Display names are filtered: Unicode bidi/control characters are stripped and names containing slurs or hate terms are excluded from display; the raw pool data in data/pools.json is unaltered."
       : "Sample, not a census: the free API surfaces ~200 pools per launchpad (10 pages), ranked by recent activity — it cannot enumerate every launch. Survival rates here describe THAT sample (pools with recent activity), not all launches. They overstate true population survival. The full census needs the Analyst key (megafilter); run this script with COINGECKO_API_KEY to replace this snapshot with cohort data.",
     launchpads: byLaunchpad,
     overall,
