@@ -1,0 +1,13 @@
+Every day, thousands of new tokens launch on Solana. Almost none of them survive. We sampled one thousand and eighty-two live pools across seven launchpads to find out which ones actually stay alive — and the answer is brutal: every single pump.fun pool still trading is less than a day old.
+
+The question is simple: of every token launched, how many still hold real liquidity after a week, after a month — and which launchpad's tokens last longest? This dashboard answers it with live data from the CoinGecko Onchain API. Survival here means a pool still holding at least one thousand dollars of liquidity.
+
+Look at the persistence profile. Each bar is one launchpad's pools still trading. pump.fun is entirely red: every pool gone within a day, median age one hour. Raydium LaunchLab and Meteora DBC tell the same story — and on Meteora, almost eighty-eight percent of active pools already hold zero liquidity. Moonshot is the outlier: its pools average ten days old, none sit at zero, and its median liquidity is five thousand and seventeen dollars — against one thousand three hundred and eighty-seven on pump.fun.
+
+The survivor leaderboard lists tokens at least seven days old holding the most liquidity right now — counted across every pool for the token, so a graduated pump.fun token gets credit for its Raydium liquidity. The leaders are almost all Moonshot tokens.
+
+And the churn never stops: the Just Launched feed pulls the newest Solana pools live from the API every time you open the page. Most of these will be gone within days. That is the point.
+
+One thing this dashboard does not do: we tried to build true seven- and thirty-day survival curves, but CoinGecko's megafilter endpoint ignores creation-date filters — we verified that on December seventh. So instead of a fake census, this is an honest persistence profile of live pools, and the dashboard says so plainly.
+
+The code, the raw pool data, and the refresh scripts are all in the public repo, and the live demo is linked below. Solana Launchpad Survival Study — built for the Long Tail hackathon.
