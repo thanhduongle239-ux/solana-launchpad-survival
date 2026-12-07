@@ -6,12 +6,12 @@ A live dashboard built on the [CoinGecko Onchain API](https://docs.coingecko.com
 
 **Live demo:** https://thanhduongle239-ux.github.io/solana-launchpad-survival/
 
-## The headline (real numbers, 6 Dec 2026)
+## The headline (real numbers, 7 Dec 2026)
 
-> **92.5% of the pump.fun pools still trading are less than a day old — and 26.5% of them already hold $0.**
-> Moonshot is the outlier: its active pools average **9 days** old, none sit at $0, and its median liquidity is **$4,925** — versus $1,374 on pump.fun.
+> **95.5% of the pump.fun pools still trading are less than a day old — and 1.5% of them already hold $0.**
+> Moonshot is the outlier: its active pools average **9 days** old, none sit at $0, and its median liquidity is **$5,011** — versus $1,382 on pump.fun.
 
-Across all 1,112 sampled pools, the median age is 0.8 days and 29% already hold $0 liquidity. Meteora DBC is the harshest: 99% of its active pools are under a day old and 86% hold $0.
+Across all 1,081 sampled pools, the median age is 0.4 days and 29.6% already hold $0 liquidity. Meteora DBC is the harshest: all of its active pools are under a day old and 79.5% hold $0 (Bags.fm is nearly as harsh: 77% at $0).
 
 These numbers are computed from live CoinGecko Onchain API responses — see `data/snapshot.json` and `data/pools.json`. Nothing here is invented.
 
@@ -34,9 +34,11 @@ Then open http://localhost:8000 (or the `npx serve` URL). The page shows the com
 # Keyless — free CoinGecko Onchain API tier (GeckoTerminal), no key needed.
 node scripts/fetch-data.mjs
 
-# With an Analyst key — full launch cohorts via the Pro megafilter endpoint.
-# Claim the complimentary hackathon key via the access form on the Superteam
-# listing (by 12 Dec 2026, 23:59 UTC), then:
+# With an Analyst key — live pools via the Pro megafilter endpoint.
+# The complimentary hackathon key was claimed 7 Dec 2026 (access ends
+# 31 Dec 2026). Verified 7 Dec 2026: megafilter ignores creation-date
+# filters, so the keyed snapshot is a persistence profile of live pools,
+# not a cohort census — the dashboard says so plainly.
 cp .env.example .env   # put your key in .env (never commit .env)
 COINGECKO_API_KEY=your_key_here node scripts/fetch-data.mjs
 ```
@@ -56,7 +58,7 @@ All data comes from the CoinGecko Onchain API. The free tier is `api.geckotermin
 | `GET /networks/solana/new_pools` | The live "Just launched" feed in the browser |
 | `GET /networks/solana/tokens/{address}/pools` | Total liquidity per token (all pools) — a graduated token's liquidity lives in its Raydium pool, not the bonding curve |
 | `GET /networks/solana/pools/{address}/ohlcv/day` | Price since launch, from the token's oldest pool's daily candles |
-| `GET /onchain/pools/megafilter` (Pro, Analyst key) | Full launch cohorts by creation-date window (7-day and 30-day) — the census the free tier cannot do |
+| `GET /onchain/pools/megafilter` (Pro, Analyst key) | Live pools per launchpad. Documented to filter by creation-date window, but **verified 7 Dec 2026 to ignore those filters** (both `pool_created_at_gt/lt` and `gte/lte` tested) — so it returns live pools, not a cohort census |
 
 Data is attributed wherever it is shown ("Data by CoinGecko API"), following the [CoinGecko attribution guide](https://brand.coingecko.com/).
 
@@ -71,8 +73,9 @@ The entire study is Solana onchain data: every pool, price, and liquidity figure
 - **Launchpad** is the DEX the pool was found on.
 - **Total liquidity** for a token sums `reserve_in_usd` across every pool for that token.
 - **Price since launch** uses the token's oldest pool's daily OHLCV candles: first close to latest close. It is shown only when at least 2 daily candles exist (a pool younger than a day has a single partial candle, so no change can be measured).
-- **What the keyless snapshot is — and is not.** The free API surfaces ~200 pools per launchpad (10 pages), ranked by recent activity. It cannot enumerate every launch, and dead pools stop being surfaced. A survival rate computed from that sample would be biased upward and would rise with age, which is wrong — so this dashboard does **not** present one. Instead it shows the **persistence profile**: how old the pools still trading on each launchpad are, and how much liquidity they hold. That is honest and it is the real story (pump.fun turns over within hours; Moonshot persists).
-- **What makes it a census.** The Analyst key unlocks the onchain `megafilter` endpoint, which filters pools by creation-date window and returns every pool in a 7-day or 30-day cohort. Run the fetch script with `COINGECKO_API_KEY` and the snapshot (and the dashboard's survival curves) switch to full-cohort data. The code already supports it; the key is the only missing piece.
+- **What this snapshot is — and is not (7 Dec 2026, Analyst key).** The snapshot is 1,081 live pools across 7 launchpads, returned by the CoinGecko Onchain Pro megafilter endpoint. It is a **persistence profile**, not a census: on 7 Dec 2026 we verified that the megafilter ignores creation-date filters — requests for pools created in the 7-day window (29 Nov–1 Dec) and the 30-day window (6–8 Nov), using both `pool_created_at_gt/lt` and `gte/lte`, both returned pools created minutes ago instead. So no true 7/30-day survival curve can be computed from this endpoint, and this dashboard does not claim one. What it shows honestly is how old the pools still trading on each launchpad are, and how much liquidity they hold. (The original 6 Dec 2026 snapshot was a keyless free-tier sample of 1,112 pools with the same honest framing; the keyed refresh keeps the framing because the endpoint limitation turned out to apply to the keyed path too.)
+- **Display names.** Token names are shown with Unicode bidi/control characters stripped, and names containing slurs or hate terms are excluded from display. The raw pool data in `data/pools.json` is unaltered.
+- **What would make it a census.** A source that can actually enumerate every pool launched in a date window. The megafilter cannot do that (see above), so this study reports the persistence profile and says so — a survival rate computed from live pools would be biased and would be wrong.
 
 ## Screenshots
 
