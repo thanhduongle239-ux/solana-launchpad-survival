@@ -49,7 +49,7 @@
 
   <section class="card">
     <h3>Launchpad comparison</h3>
-    <p class="muted">One row per launchpad. &ldquo;Sampled&rdquo; is the number of pools the free API surfaced for that launchpad (see methodology). Liquidity is the pool&rsquo;s own reserve; the leaderboard below adds up liquidity across all of a token&rsquo;s pools.</p>
+    <p class="muted">One row per launchpad. &ldquo;Pools sampled&rdquo; is the number of pools returned for that launchpad (see methodology). Liquidity is the pool&rsquo;s own reserve; the leaderboard below adds up liquidity across all of a token&rsquo;s pools.</p>
     <div class="tablewrap">
       <table id="compareTable">
         <thead>
@@ -107,7 +107,8 @@
       <li><strong>Total liquidity</strong> for a token sums <code>reserve_in_usd</code> across every pool for that token, so a token that graduated from pump.fun to Raydium is credited with its Raydium liquidity.</li>
       <li><strong>Price since launch</strong> uses the token&rsquo;s oldest pool&rsquo;s daily OHLCV candles: first close to latest close.</li>
       <li><strong>What this snapshot is:</strong> <span id="methodMode"></span></li>
-      <li><strong>What would make it a census:</strong> the CoinGecko Analyst key unlocks the onchain <em>megafilter</em> endpoint, which can filter pools by creation-date window and return every pool in a 7-day or 30-day cohort. Run <code>COINGECKO_API_KEY=… node scripts/fetch-data.mjs</code> to replace this snapshot with full-cohort data. The dashboard code already supports it.</li>
+      <li><strong>What would make it a census — and why there is none yet:</strong> the CoinGecko Analyst key unlocks the onchain <em>megafilter</em> endpoint, which is documented to filter pools by creation-date window. We tested it on 7 Dec 2026 (both <code>pool_created_at_gt/lt</code> and <code>gte/lte</code>): the endpoint ignores the filters and returns pools created minutes ago instead of the requested 7-day and 30-day windows. So a true cohort census is not available from this endpoint, and this dashboard does not claim one — the keyed snapshot is a persistence profile of live pools, same as the keyless one.</li>
+      <li><strong>Display names:</strong> token names are shown with Unicode bidi/control characters stripped, and names containing slurs or hate terms are excluded from display. The raw pool data in <code>data/pools.json</code> is unaltered.</li>
     </ul>
   </section>
 
