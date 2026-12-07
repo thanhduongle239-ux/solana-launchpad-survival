@@ -1,26 +1,37 @@
 {
-  "generatedAt": "2026-12-07T06:46:37.460Z",
+  "generatedAt": "2026-12-07T10:56:30.091Z",
   "mode": "keyed-persistence",
   "source": "CoinGecko Onchain API (Pro, pro-api.coingecko.com) — megafilter, live pools (creation-date filters ignored — verified 7 Dec 2026)",
   "network": "solana",
+  "requestedWindows": {
+    "window7d": {
+      "from": "2026-11-29T10:56:30.091Z",
+      "to": "2026-12-01T10:56:30.091Z"
+    },
+    "window30d": {
+      "from": "2026-11-06T10:56:30.091Z",
+      "to": "2026-11-08T10:56:30.091Z"
+    }
+  },
+  "cohortsHonored": false,
   "methodology": "Keyed snapshot: live pools returned by the CoinGecko Onchain Pro megafilter endpoint. This is a persistence profile, NOT a full launch census. Verified 7 Dec 2026: the megafilter endpoint ignores creation-date filters — requests for pools created in the 7-day and 30-day windows (both pool_created_at_gt/lt and gte/lte) returned pools created minutes ago instead. So no true 7/30-day survival curve can be computed from this endpoint, and this dashboard does not claim one. What the snapshot DOES show honestly is the persistence profile: how old the pools still trading on each launchpad are, and how much liquidity they hold. Display names are filtered: Unicode bidi/control characters are stripped and names containing slurs or hate terms are excluded from display; the raw pool data in data/pools.json is unaltered.",
   "launchpads": {
     "pump-fun": {
       "label": "pump.fun",
-      "count": 200,
-      "medianLiquidityUsd": 1382.206082770345,
-      "medianPriceChangeH24Pct": -14.29,
-      "medianAgeDays": 0.0036974537037037037,
-      "pctAbove1k": 66.5,
-      "pctAbove10k": 1,
+      "count": 201,
+      "medianLiquidityUsd": 1386.9884,
+      "medianPriceChangeH24Pct": -8.98,
+      "medianAgeDays": 0.0048505902777777775,
+      "pctAbove1k": 72.636815920398,
+      "pctAbove10k": 0.9950248756218906,
       "byAge": [
         {
           "bucket": "0-1d",
           "label": "0–1 day old",
-          "count": 191,
-          "medianLiquidityUsd": 1382.4735,
-          "pctAbove1k": 67.01570680628272,
-          "pctAbove10k": 1.0471204188481675
+          "count": 201,
+          "medianLiquidityUsd": 1386.9884,
+          "pctAbove1k": 72.636815920398,
+          "pctAbove10k": 0.9950248756218906
         },
         {
           "bucket": "1-7d",
@@ -50,8 +61,8 @@
       "ageDistribution": [
         {
           "bucket": "0-1d",
-          "count": 191,
-          "pct": 95.5
+          "count": 201,
+          "pct": 100
         },
         {
           "bucket": "1-7d",
@@ -69,25 +80,25 @@
           "pct": 0
         }
       ],
-      "pctZeroLiquidity": 1.5,
-      "maxAgeDays": 0.008963657407407408
+      "pctZeroLiquidity": 0,
+      "maxAgeDays": 0.00971170138888889
     },
     "raydium-launchlab": {
       "label": "Raydium LaunchLab",
       "count": 200,
-      "medianLiquidityUsd": 1703.4017,
-      "medianPriceChangeH24Pct": -16.51,
-      "medianAgeDays": 0.41937453703703703,
-      "pctAbove1k": 81.5,
-      "pctAbove10k": 4.5,
+      "medianLiquidityUsd": 1719.1342,
+      "medianPriceChangeH24Pct": -14.66,
+      "medianAgeDays": 0.5588320717592592,
+      "pctAbove1k": 83.5,
+      "pctAbove10k": 4,
       "byAge": [
         {
           "bucket": "0-1d",
           "label": "0–1 day old",
           "count": 200,
-          "medianLiquidityUsd": 1703.4017,
-          "pctAbove1k": 81.5,
-          "pctAbove10k": 4.5
+          "medianLiquidityUsd": 1719.1342,
+          "pctAbove1k": 83.5,
+          "pctAbove10k": 4
         },
         {
           "bucket": "1-7d",
@@ -136,31 +147,31 @@
           "pct": 0
         }
       ],
-      "pctZeroLiquidity": 1.5,
-      "maxAgeDays": 0.7035354166666666
+      "pctZeroLiquidity": 0.5,
+      "maxAgeDays": 0.7913320717592592
     },
     "moonshot": {
       "label": "Moonshot",
       "count": 200,
-      "medianLiquidityUsd": 5010.8264500000005,
-      "medianPriceChangeH24Pct": 0.085,
-      "medianAgeDays": 9.033465972222222,
+      "medianLiquidityUsd": 5017.20595,
+      "medianPriceChangeH24Pct": 0.02,
+      "medianAgeDays": 10.118525358796298,
       "pctAbove1k": 100,
-      "pctAbove10k": 2.5,
+      "pctAbove10k": 3,
       "byAge": [
         {
           "bucket": "0-1d",
           "label": "0–1 day old",
-          "count": 6,
-          "medianLiquidityUsd": 5072.711499999999,
+          "count": 5,
+          "medianLiquidityUsd": 5113.6024,
           "pctAbove1k": 100,
           "pctAbove10k": 0
         },
         {
           "bucket": "1-7d",
           "label": "1–7 days old",
-          "count": 80,
-          "medianLiquidityUsd": 4977.4786,
+          "count": 79,
+          "medianLiquidityUsd": 4978.8822,
           "pctAbove1k": 100,
           "pctAbove10k": 0
         },
@@ -168,29 +179,29 @@
           "bucket": "7-30d",
           "label": "7–30 days old",
           "count": 46,
-          "medianLiquidityUsd": 5002.3369,
+          "medianLiquidityUsd": 4991.6278999999995,
           "pctAbove1k": 100,
           "pctAbove10k": 2.1739130434782608
         },
         {
           "bucket": "30d+",
           "label": "30+ days old",
-          "count": 68,
-          "medianLiquidityUsd": 5005.5214,
+          "count": 70,
+          "medianLiquidityUsd": 5082.41905,
           "pctAbove1k": 100,
-          "pctAbove10k": 5.88235294117647
+          "pctAbove10k": 7.142857142857142
         }
       ],
       "ageDistribution": [
         {
           "bucket": "0-1d",
-          "count": 6,
-          "pct": 3
+          "count": 5,
+          "pct": 2.5
         },
         {
           "bucket": "1-7d",
-          "count": 80,
-          "pct": 40
+          "count": 79,
+          "pct": 39.5
         },
         {
           "bucket": "7-30d",
@@ -199,19 +210,19 @@
         },
         {
           "bucket": "30d+",
-          "count": 68,
-          "pct": 34
+          "count": 70,
+          "pct": 35
         }
       ],
       "pctZeroLiquidity": 0,
-      "maxAgeDays": 224.61685717592593
+      "maxAgeDays": 240.4007417939815
     },
     "boop-fun": {
       "label": "Boop.fun",
       "count": 4,
-      "medianLiquidityUsd": 1877.65645,
+      "medianLiquidityUsd": 1898.1396,
       "medianPriceChangeH24Pct": -0.2,
-      "medianAgeDays": 583.5259023148149,
+      "medianAgeDays": 583.699428136574,
       "pctAbove1k": 100,
       "pctAbove10k": 0,
       "byAge": [
@@ -243,7 +254,7 @@
           "bucket": "30d+",
           "label": "30+ days old",
           "count": 4,
-          "medianLiquidityUsd": 1877.65645,
+          "medianLiquidityUsd": 1898.1396,
           "pctAbove1k": 100,
           "pctAbove10k": 0
         }
@@ -271,24 +282,24 @@
         }
       ],
       "pctZeroLiquidity": 0,
-      "maxAgeDays": 584.597968287037
+      "maxAgeDays": 584.7714941087963
     },
     "meteora-dbc": {
       "label": "Meteora DBC",
       "count": 200,
       "medianLiquidityUsd": 0,
       "medianPriceChangeH24Pct": 19.2,
-      "medianAgeDays": 0.06641157407407408,
-      "pctAbove1k": 18,
-      "pctAbove10k": 6.5,
+      "medianAgeDays": 0.040492951388888886,
+      "pctAbove1k": 8.5,
+      "pctAbove10k": 3.5000000000000004,
       "byAge": [
         {
           "bucket": "0-1d",
           "label": "0–1 day old",
           "count": 200,
           "medianLiquidityUsd": 0,
-          "pctAbove1k": 18,
-          "pctAbove10k": 6.5
+          "pctAbove1k": 8.5,
+          "pctAbove10k": 3.5000000000000004
         },
         {
           "bucket": "1-7d",
@@ -337,15 +348,15 @@
           "pct": 0
         }
       ],
-      "pctZeroLiquidity": 79.5,
-      "maxAgeDays": 0.14022523148148147
+      "pctZeroLiquidity": 87.5,
+      "maxAgeDays": 0.11851957175925926
     },
     "moonit": {
       "label": "Moonit",
       "count": 77,
-      "medianLiquidityUsd": 1388.0268,
+      "medianLiquidityUsd": 1394.3918,
       "medianPriceChangeH24Pct": -1.62,
-      "medianAgeDays": 3.8759891203703702,
+      "medianAgeDays": 4.04951494212963,
       "pctAbove1k": 98.7012987012987,
       "pctAbove10k": 0,
       "byAge": [
@@ -353,7 +364,7 @@
           "bucket": "0-1d",
           "label": "0–1 day old",
           "count": 11,
-          "medianLiquidityUsd": 1375.664,
+          "medianLiquidityUsd": 1387.7984,
           "pctAbove1k": 100,
           "pctAbove10k": 0
         },
@@ -369,7 +380,7 @@
           "bucket": "7-30d",
           "label": "7–30 days old",
           "count": 2,
-          "medianLiquidityUsd": 1492.3834000000002,
+          "medianLiquidityUsd": 1497.20765,
           "pctAbove1k": 100,
           "pctAbove10k": 0
         },
@@ -405,32 +416,32 @@
         }
       ],
       "pctZeroLiquidity": 1.2987012987012987,
-      "maxAgeDays": 430.95742430555555
+      "maxAgeDays": 431.1309501273148
     },
     "bags-fm": {
       "label": "Bags.fm",
       "count": 200,
       "medianLiquidityUsd": 0,
-      "medianPriceChangeH24Pct": 17.31,
-      "medianAgeDays": 0.7632460648148147,
-      "pctAbove1k": 21.5,
-      "pctAbove10k": 13,
+      "medianPriceChangeH24Pct": 17.28,
+      "medianAgeDays": 0.8339420254629629,
+      "pctAbove1k": 23.5,
+      "pctAbove10k": 14.000000000000002,
       "byAge": [
         {
           "bucket": "0-1d",
           "label": "0–1 day old",
-          "count": 135,
+          "count": 126,
           "medianLiquidityUsd": 0,
-          "pctAbove1k": 14.814814814814813,
-          "pctAbove10k": 11.11111111111111
+          "pctAbove1k": 18.253968253968253,
+          "pctAbove10k": 12.698412698412698
         },
         {
           "bucket": "1-7d",
           "label": "1–7 days old",
-          "count": 65,
+          "count": 74,
           "medianLiquidityUsd": 0,
-          "pctAbove1k": 35.38461538461539,
-          "pctAbove10k": 16.923076923076923
+          "pctAbove1k": 32.432432432432435,
+          "pctAbove10k": 16.216216216216218
         },
         {
           "bucket": "7-30d",
@@ -452,13 +463,13 @@
       "ageDistribution": [
         {
           "bucket": "0-1d",
-          "count": 135,
-          "pct": 67.5
+          "count": 126,
+          "pct": 63
         },
         {
           "bucket": "1-7d",
-          "count": 65,
-          "pct": 32.5
+          "count": 74,
+          "pct": 37
         },
         {
           "bucket": "7-30d",
@@ -471,49 +482,49 @@
           "pct": 0
         }
       ],
-      "pctZeroLiquidity": 77,
-      "maxAgeDays": 1.846116435185185
+      "pctZeroLiquidity": 75,
+      "maxAgeDays": 1.9105797569444445
     }
   },
   "overall": {
-    "count": 1081,
-    "medianLiquidityUsd": 1423.2597,
-    "medianPriceChangeH24Pct": 0.04,
-    "medianAgeDays": 0.3971002314814815,
-    "pctAbove1k": 60.59204440333025,
-    "pctAbove10k": 5.087881591119333,
+    "count": 1082,
+    "medianLiquidityUsd": 1408.1293,
+    "medianPriceChangeH24Pct": -0.11,
+    "medianAgeDays": 0.5280681828703704,
+    "pctAbove1k": 60.72088724584104,
+    "pctAbove10k": 4.7134935304990755,
     "byAge": [
       {
         "bucket": "0-1d",
         "label": "0–1 day old",
         "count": 743,
-        "medianLiquidityUsd": 805.8301,
-        "pctAbove1k": 48.99057873485868,
-        "pctAbove10k": 5.248990578734858
+        "medianLiquidityUsd": 927.809,
+        "pctAbove1k": 49.66352624495289,
+        "pctAbove10k": 4.441453566621804
       },
       {
         "bucket": "1-7d",
         "label": "1–7 days old",
-        "count": 190,
-        "medianLiquidityUsd": 1813.7296500000002,
-        "pctAbove1k": 77.36842105263158,
-        "pctAbove10k": 5.7894736842105265
+        "count": 198,
+        "medianLiquidityUsd": 1815.3568500000001,
+        "pctAbove1k": 74.24242424242425,
+        "pctAbove10k": 6.0606060606060606
       },
       {
         "bucket": "7-30d",
         "label": "7–30 days old",
         "count": 48,
-        "medianLiquidityUsd": 4981.47815,
+        "medianLiquidityUsd": 4974.59575,
         "pctAbove1k": 100,
         "pctAbove10k": 2.083333333333333
       },
       {
         "bucket": "30d+",
         "label": "30+ days old",
-        "count": 91,
-        "medianLiquidityUsd": 4632.2451,
+        "count": 93,
+        "medianLiquidityUsd": 4645.3925,
         "pctAbove1k": 100,
-        "pctAbove10k": 4.395604395604396
+        "pctAbove10k": 5.376344086021505
       }
     ]
   },
@@ -525,9 +536,9 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "6Cmk7WugznzmtPn6AUnVczMXPqCESawiGNpKwqjgBWuN",
       "poolCreatedAt": "2026-11-09T21:05:49Z",
-      "ageDays": 27.403338657407406,
-      "poolLiquidityUsd": 60202.7641,
-      "totalLiquidityUsd": 60154.7356,
+      "ageDays": 27.576864479166666,
+      "poolLiquidityUsd": 60600.2993,
+      "totalLiquidityUsd": 60600.2993,
       "priceChangeSinceLaunchPct": 8.785653992411904,
       "ohlcvDays": 22,
       "fdvUsd": 216166.9828,
@@ -540,13 +551,13 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "7WHn7pCovBeaUZ9J5PNoN8BwLpQWvVqycdFffLrtoj1c",
       "poolCreatedAt": "2026-08-15T18:50:16Z",
-      "ageDays": 113.49747060185186,
-      "poolLiquidityUsd": 39441.8215,
-      "totalLiquidityUsd": 39299.9095,
-      "priceChangeSinceLaunchPct": -11.46938666034735,
+      "ageDays": 113.67099642361111,
+      "poolLiquidityUsd": 39096.9348,
+      "totalLiquidityUsd": 39122.7441,
+      "priceChangeSinceLaunchPct": -11.349330475895407,
       "ohlcvDays": 30,
-      "fdvUsd": 99649.70949,
-      "volumeH24Usd": 1173.3624315453
+      "fdvUsd": 99514.75773,
+      "volumeH24Usd": 1517.9958680453
     },
     {
       "name": "HERO250 / USDC",
@@ -555,13 +566,28 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "29gc4sska4edPHyqY9Q1r75UQSgRvCmzLysmVb18TPiV",
       "poolCreatedAt": "2026-06-21T18:17:55Z",
-      "ageDays": 168.51993587962963,
-      "poolLiquidityUsd": 11933.5256,
-      "totalLiquidityUsd": 11912.1451,
+      "ageDays": 168.69346170138888,
+      "poolLiquidityUsd": 12016.0889,
+      "totalLiquidityUsd": 12016.0889,
       "priceChangeSinceLaunchPct": -1.99033250914829,
       "ohlcvDays": 30,
       "fdvUsd": 14313.69429,
       "volumeH24Usd": 11.3560569829
+    },
+    {
+      "name": "QFS / USDC",
+      "baseTokenAddress": "5rpEoZcrd5oJvEWcqHfzD8k4axJXhNW9fZ5putdsmoon",
+      "launchpad": "moonshot",
+      "launchpadLabel": "Moonshot",
+      "poolAddress": "FNtAA2TfhtxWREjQZQyN9EPhgDpT8CVzV6zLsvNgpXDi",
+      "poolCreatedAt": "2026-04-21T12:21:03Z",
+      "ageDays": 229.94128577546297,
+      "poolLiquidityUsd": 11168.625,
+      "totalLiquidityUsd": 11168.625,
+      "priceChangeSinceLaunchPct": -9.454933574900258,
+      "ohlcvDays": 30,
+      "fdvUsd": 14352.64686,
+      "volumeH24Usd": 0
     },
     {
       "name": "SAOF / USDC",
@@ -570,9 +596,9 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "4Bz9ghYjyFJoM7uvnCqrk33qNj4gtWu4dSibKMius7Wa",
       "poolCreatedAt": "2026-07-28T02:33:39Z",
-      "ageDays": 132.17567662037038,
-      "poolLiquidityUsd": 10251.9185,
-      "totalLiquidityUsd": 10233.5508,
+      "ageDays": 132.34920244212964,
+      "poolLiquidityUsd": 10322.8474,
+      "totalLiquidityUsd": 10322.8474,
       "priceChangeSinceLaunchPct": 57.66604388532307,
       "ohlcvDays": 30,
       "fdvUsd": 10292.462,
@@ -585,7 +611,7 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "EpEJH8bxakNK4ZYcxnYVXMsrXKpqm1hU2DLfaUHCGsba",
       "poolCreatedAt": "2026-07-23T15:35:33Z",
-      "ageDays": 136.63269050925925,
+      "ageDays": 136.80621633101853,
       "poolLiquidityUsd": 10208.1747,
       "totalLiquidityUsd": 10208.1747,
       "priceChangeSinceLaunchPct": -28.02843166378856,
@@ -600,9 +626,9 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "8mrzq6VC2rHwsL7Ff1WEM93UaXKHpX6JsHUKNn9rSFi8",
       "poolCreatedAt": "2026-09-22T15:13:59Z",
-      "ageDays": 75.64766736111112,
-      "poolLiquidityUsd": 9129.0919,
-      "totalLiquidityUsd": 9109.015,
+      "ageDays": 75.82119318287037,
+      "poolLiquidityUsd": 9184.94,
+      "totalLiquidityUsd": 9184.94,
       "priceChangeSinceLaunchPct": -41.97304492289419,
       "ohlcvDays": 26,
       "fdvUsd": 8786.568385,
@@ -615,9 +641,9 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "J31GCggzLeUkL7zM5CPm1Dcx67p22WUCaKrX6K6D7v6q",
       "poolCreatedAt": "2026-05-06T12:09:31Z",
-      "ageDays": 214.77576921296296,
-      "poolLiquidityUsd": 7575.8385,
-      "totalLiquidityUsd": 7556.127,
+      "ageDays": 214.9492950347222,
+      "poolLiquidityUsd": 7626.5727,
+      "totalLiquidityUsd": 7626.5727,
       "priceChangeSinceLaunchPct": 63.97927111286394,
       "ohlcvDays": 30,
       "fdvUsd": 6985.550489,
@@ -630,9 +656,9 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "5wBUaK3YPbhRKeee2fD1CBu7RgPKo9SHGdAiP4px7a4W",
       "poolCreatedAt": "2026-10-19T02:36:01Z",
-      "ageDays": 49.174033101851855,
-      "poolLiquidityUsd": 6732.8531,
-      "totalLiquidityUsd": 6706.8797,
+      "ageDays": 49.34755892361111,
+      "poolLiquidityUsd": 6763.4412,
+      "totalLiquidityUsd": 6763.4412,
       "priceChangeSinceLaunchPct": 24.29116085697464,
       "ohlcvDays": 30,
       "fdvUsd": 6789.0291,
@@ -645,9 +671,9 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "3D1i9Yg5kisTxATWcSnskhvfkk3uti6kstb4LwmMtcfw",
       "poolCreatedAt": "2026-07-12T19:11:05Z",
-      "ageDays": 147.48301458333333,
-      "poolLiquidityUsd": 6288.9852,
-      "totalLiquidityUsd": 6277.7176,
+      "ageDays": 147.65654040509258,
+      "poolLiquidityUsd": 6332.4961,
+      "totalLiquidityUsd": 6332.4961,
       "priceChangeSinceLaunchPct": -2.8258828776092355,
       "ohlcvDays": 30,
       "fdvUsd": 6230.350398,
@@ -660,9 +686,9 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "CmB1XzhnS8RHZZki3P4NSptkG7tTdRFzs4JF82msahe9",
       "poolCreatedAt": "2026-11-25T07:47:35Z",
-      "ageDays": 11.957667361111112,
-      "poolLiquidityUsd": 6279.044,
-      "totalLiquidityUsd": 6267.3484,
+      "ageDays": 12.131193182870371,
+      "poolLiquidityUsd": 6320.8257,
+      "totalLiquidityUsd": 6320.8257,
       "priceChangeSinceLaunchPct": -11.729532362819825,
       "ohlcvDays": 8,
       "fdvUsd": 5858.319212,
@@ -675,27 +701,12 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "HFfKgFEvpqYi4eDYqnV61ZvYjk7qE6MmsHUoSaYscUtk",
       "poolCreatedAt": "2026-06-17T16:30:56Z",
-      "ageDays": 172.5942298611111,
-      "poolLiquidityUsd": 6141.0129,
-      "totalLiquidityUsd": 6126.3839,
+      "ageDays": 172.76775568287036,
+      "poolLiquidityUsd": 6183.5001,
+      "totalLiquidityUsd": 6183.5001,
       "priceChangeSinceLaunchPct": 5539.873557973631,
       "ohlcvDays": 25,
       "fdvUsd": 5501.618021,
-      "volumeH24Usd": 0
-    },
-    {
-      "name": "USOT / USDC",
-      "baseTokenAddress": "7gYNd2F79bi8TXr7cmffUp2n7bFGp7Hm9pkvRCLqmoon",
-      "launchpad": "moonshot",
-      "launchpadLabel": "Moonshot",
-      "poolAddress": "NkApeV2Znh8E9CW1F1zczUyec3jVDnYJKimXSsEmix4",
-      "poolCreatedAt": "2026-06-20T20:50:47Z",
-      "ageDays": 169.41377847222222,
-      "poolLiquidityUsd": 5895.9529,
-      "totalLiquidityUsd": 5895.9529,
-      "priceChangeSinceLaunchPct": 5780.397426467376,
-      "ohlcvDays": 22,
-      "fdvUsd": 5473.719556,
       "volumeH24Usd": 0
     },
     {
@@ -705,13 +716,28 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "28gfXEMRWMFknjG1jvAdrEp4GTPtU6dY99J1KeYxtbYM",
       "poolCreatedAt": "2026-06-14T05:39:55Z",
-      "ageDays": 176.04632476851853,
-      "poolLiquidityUsd": 5899.4515,
-      "totalLiquidityUsd": 5885.3979,
+      "ageDays": 176.2198505902778,
+      "poolLiquidityUsd": 5940.2674,
+      "totalLiquidityUsd": 5940.2674,
       "priceChangeSinceLaunchPct": 737.8873405163869,
       "ohlcvDays": 27,
       "fdvUsd": 5909.193233,
       "volumeH24Usd": 14.7598487631
+    },
+    {
+      "name": "USOT / USDC",
+      "baseTokenAddress": "7gYNd2F79bi8TXr7cmffUp2n7bFGp7Hm9pkvRCLqmoon",
+      "launchpad": "moonshot",
+      "launchpadLabel": "Moonshot",
+      "poolAddress": "NkApeV2Znh8E9CW1F1zczUyec3jVDnYJKimXSsEmix4",
+      "poolCreatedAt": "2026-06-20T20:50:47Z",
+      "ageDays": 169.58730429398148,
+      "poolLiquidityUsd": 5895.9529,
+      "totalLiquidityUsd": 5895.9529,
+      "priceChangeSinceLaunchPct": 5780.397426467376,
+      "ohlcvDays": 22,
+      "fdvUsd": 5473.719556,
+      "volumeH24Usd": 0
     },
     {
       "name": "BDY / USDC",
@@ -720,350 +746,335 @@
       "launchpadLabel": "Moonshot",
       "poolAddress": "CnfBei95YYubQMCWiD52quDeU9G5cZXKM4EXbmP4SWae",
       "poolCreatedAt": "2026-11-12T17:15:05Z",
-      "ageDays": 24.56357013888889,
+      "ageDays": 24.737095960648148,
       "poolLiquidityUsd": 5813.5832,
       "totalLiquidityUsd": 5813.5832,
       "priceChangeSinceLaunchPct": 20.79562853158981,
       "ohlcvDays": 19,
       "fdvUsd": 5344.325744,
       "volumeH24Usd": 0
-    },
-    {
-      "name": "CBLSDE / USDC",
-      "baseTokenAddress": "DJNqmSsARbG8KxDJRx2X2btcDbhYfpaQMsCVyarcmoon",
-      "launchpad": "moonshot",
-      "launchpadLabel": "Moonshot",
-      "poolAddress": "BA7SQMjTAha9w7PXN5DGZ3mdAhbzvkCSbsiF1nsBsuzi",
-      "poolCreatedAt": "2026-11-23T23:02:46Z",
-      "ageDays": 13.32212337962963,
-      "poolLiquidityUsd": 5803.544,
-      "totalLiquidityUsd": 5803.544,
-      "priceChangeSinceLaunchPct": -4.488240635085075,
-      "ohlcvDays": 7,
-      "fdvUsd": 5337.764014,
-      "volumeH24Usd": 0
     }
   ],
   "freshLaunches": [
     {
-      "id": "solana_93btS8Pm6gWwBTVDknk4nggqks7ZKcXor44qbXukMmYa",
-      "address": "93btS8Pm6gWwBTVDknk4nggqks7ZKcXor44qbXukMmYa",
+      "id": "solana_VDivdTwqEWUxytW1hbixXVUJZrY43V4gDAv3sNAkbe8",
+      "address": "VDivdTwqEWUxytW1hbixXVUJZrY43V4gDAv3sNAkbe8",
       "launchpad": "new",
       "launchpadLabel": "New",
-      "name": "pepepump / SOL",
-      "baseTokenAddress": "F2Dj5GNX3TGrKMKprcFrMdnYiLhRghWkcDCv89wYpump",
+      "name": "nillionaire / SOL",
+      "baseTokenAddress": "ABcBNUMUxUKBfLnEs6E9LhLHLRaRRscCTrzBQxcrpump",
       "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:36Z",
-      "reserveUsd": 717.0533,
-      "fdvUsd": 1659.3958156,
+      "poolCreatedAt": "2026-12-07T10:54:35Z",
+      "reserveUsd": 3565.1951,
+      "fdvUsd": 6646.340496,
       "marketCapUsd": 0,
-      "volumeH24Usd": 10.8203750519,
-      "priceChangeH24Pct": -52.324,
-      "basePriceUsd": 5.288404627317387e-7
+      "volumeH24Usd": 11586.8913638764,
+      "priceChangeH24Pct": 169.645,
+      "basePriceUsd": 0.000006583465834147706
     },
     {
-      "id": "solana_BeSDCK3YMFs3ghos78kmvHGvQXdYKZpdcAjJeKvZTUuw",
-      "address": "BeSDCK3YMFs3ghos78kmvHGvQXdYKZpdcAjJeKvZTUuw",
+      "id": "solana_5nqBvpJTczXF8zE7gNHnnUKaf6euZ8GrsY6qA6YxRL62",
+      "address": "5nqBvpJTczXF8zE7gNHnnUKaf6euZ8GrsY6qA6YxRL62",
       "launchpad": "new",
       "launchpadLabel": "New",
-      "name": "RIGBY / SOL",
-      "baseTokenAddress": "9fgUZYDePYNNPyHaxgujL8Hj5ie4tNP8JLSPaFhcpump",
+      "name": "NEXWAVE / SOL",
+      "baseTokenAddress": "NCyT2GSdxsSVnKeqZrQckXyMDBbtD1ypx6oVdyLpump",
       "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:33Z",
-      "reserveUsd": 846.6163,
-      "fdvUsd": 695.616713,
+      "poolCreatedAt": "2026-12-07T10:54:19Z",
+      "reserveUsd": 112.5718,
+      "fdvUsd": 277.598553,
       "marketCapUsd": 0,
-      "volumeH24Usd": 13.908414493,
-      "priceChangeH24Pct": -80.085,
-      "basePriceUsd": 6.201717691060224e-7
+      "volumeH24Usd": 391.7669954604,
+      "priceChangeH24Pct": -92.06,
+      "basePriceUsd": 1.3879927646879827e-7
     },
     {
-      "id": "solana_9C2jHQdcGXrQnzAPzWF9UzZNhiYEgqnZQ9iSvgniJCDg",
-      "address": "9C2jHQdcGXrQnzAPzWF9UzZNhiYEgqnZQ9iSvgniJCDg",
+      "id": "solana_CZ6iPgQ4ck5gn27yQp94tGDDp5LTLFDCyHrmgPv2oHCx",
+      "address": "CZ6iPgQ4ck5gn27yQp94tGDDp5LTLFDCyHrmgPv2oHCx",
       "launchpad": "new",
       "launchpadLabel": "New",
-      "name": "L.N.L.N.N\" / SOL",
-      "baseTokenAddress": "6gSQVeRAgwuTyVnC7XyYyrGG1uZCsN25FqydUkzTpump",
+      "name": "BPCATE / SOL",
+      "baseTokenAddress": "7faHjZEHcuzKqZ5jyAfJd6gcujGjy3mX5Pf4DZtVpump",
       "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:32Z",
-      "reserveUsd": 1564.7781,
-      "fdvUsd": 1982.678792,
+      "poolCreatedAt": "2026-12-07T10:54:18Z",
+      "reserveUsd": 1088.9761,
+      "fdvUsd": 2718.427424,
       "marketCapUsd": 0,
-      "volumeH24Usd": 229.21161413,
-      "priceChangeH24Pct": 10.247,
-      "basePriceUsd": 0.000001982678792499652
+      "volumeH24Usd": 171.5009697042,
+      "priceChangeH24Pct": -25.009,
+      "basePriceUsd": 0.0000013592137117387598
     },
     {
-      "id": "solana_7cQCQABPcsCLG3GVucNgdvpqmibmvCPy1bxAgqJWyuT",
-      "address": "7cQCQABPcsCLG3GVucNgdvpqmibmvCPy1bxAgqJWyuT",
+      "id": "solana_5D5LWKLSvg4zLYj8DFkst27FwSbuNJ9PBP6QjDj8udH3",
+      "address": "5D5LWKLSvg4zLYj8DFkst27FwSbuNJ9PBP6QjDj8udH3",
       "launchpad": "new",
       "launchpadLabel": "New",
-      "name": "miracle / SOL",
-      "baseTokenAddress": "4mGcYfLxrREPEM2PUEN1Jbf6Nu5rj2iCQKFdMr7Wpump",
+      "name": "SIDC / SOL",
+      "baseTokenAddress": "Q65o9BPtsYYpmRMHyh3bsqx2kCGdrdiwaCA4CQwpump",
       "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:32Z",
-      "reserveUsd": 1394.9227,
-      "fdvUsd": 3192.314632,
+      "poolCreatedAt": "2026-12-07T10:54:18Z",
+      "reserveUsd": 8.6119,
+      "fdvUsd": 16.845964738,
       "marketCapUsd": 0,
-      "volumeH24Usd": 13.8717877431,
-      "priceChangeH24Pct": -9.249,
-      "basePriceUsd": 0.0000013558338042585
+      "volumeH24Usd": 347.7627178098,
+      "priceChangeH24Pct": -99.518,
+      "basePriceUsd": 8.422982368864212e-9
     },
     {
-      "id": "solana_EfdWVS2b566tbzhcLtEM7kbsQQMMrW6253Szzqsc2C5r",
-      "address": "EfdWVS2b566tbzhcLtEM7kbsQQMMrW6253Szzqsc2C5r",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "Duhmas / duh",
-      "baseTokenAddress": "3bhoo1EyF3C4Uz75qxTqtjFww5kAtHbBtfzKSw5Hpump",
-      "quoteTokenAddress": "ngwxpGYdkauMcxLFrNTKp8qBgK7JV53zVvd7F2spump",
-      "poolCreatedAt": "2026-12-07T06:47:31Z",
-      "reserveUsd": 1219.9200460125,
-      "fdvUsd": 1538.166746,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 184.9509146142,
-      "priceChangeH24Pct": 0,
-      "basePriceUsd": 0.0000015381667456972588
-    },
-    {
-      "id": "solana_GwaJCttQxXjeu43w2rux3AGnQdscesT3yZC538wjDKCB",
-      "address": "GwaJCttQxXjeu43w2rux3AGnQdscesT3yZC538wjDKCB",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "95KMC / SOL",
-      "baseTokenAddress": "7GFmmeLcDzYnFU3Tu4oH3MMhsgVBFvgziXkygVNSpump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:28Z",
-      "reserveUsd": 1633.6427,
-      "fdvUsd": 4161.12679,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 176.9238639633,
-      "priceChangeH24Pct": 9.756,
-      "basePriceUsd": 6.270310109758097e-7
-    },
-    {
-      "id": "solana_8SQwg75cQFn91Fv1eqqZNCNZzjdDN6gu2jLgiFwLF1s6",
-      "address": "8SQwg75cQFn91Fv1eqqZNCNZzjdDN6gu2jLgiFwLF1s6",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "LMAO / SOL",
-      "baseTokenAddress": "3nGm2E7bbNwycTJkpnuk2mCRiBBpceX9GLwaf4Wcpump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:26Z",
-      "reserveUsd": 1385.4771,
-      "fdvUsd": 3247.995022,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 8.2839815122,
-      "priceChangeH24Pct": -6.704,
-      "basePriceUsd": 7.284084926125721e-7
-    },
-    {
-      "id": "solana_7VZ5gi4ZkwPs4ySJS54K6tYCHD7G6ybg8RFJDCEwaCZZ",
-      "address": "7VZ5gi4ZkwPs4ySJS54K6tYCHD7G6ybg8RFJDCEwaCZZ",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "Pawnaxe / SOL",
-      "baseTokenAddress": "Hr3STateTw5ouBP32m2UnmJVeZ32yFdb7EZavaGmoon",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:19Z",
-      "reserveUsd": 79999.1873,
-      "fdvUsd": 43512.630777,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 11485.0165577783,
-      "priceChangeH24Pct": 18.198,
-      "basePriceUsd": 0.04768567299675246
-    },
-    {
-      "id": "solana_9vzPUVx8THktf19Fqw9zqLd3zAFpHy1mLkJYNxveLFsV",
-      "address": "9vzPUVx8THktf19Fqw9zqLd3zAFpHy1mLkJYNxveLFsV",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "GIKO / SOL",
-      "baseTokenAddress": "ANAzNL5iLgUtMX8rWbP1Q2Nvvc1WCWZoBBBj3bmfpump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:14Z",
-      "reserveUsd": 1525.0035,
-      "fdvUsd": 2017.411566,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 354.1537354148,
-      "priceChangeH24Pct": -0.139,
-      "basePriceUsd": 0.000002596628641230052
-    },
-    {
-      "id": "solana_BEM7xJL8rABdUDy8fsimacJkABq8WFdUgC25rr7Hv3de",
-      "address": "BEM7xJL8rABdUDy8fsimacJkABq8WFdUgC25rr7Hv3de",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "TREND / SOL",
-      "baseTokenAddress": "FL4qM2JQoKyD1BTgTLmMacUYQCG8NGBqTcrXQxUcpump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:13Z",
-      "reserveUsd": 347.879,
-      "fdvUsd": 1839.9870754,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 176.7418650632,
-      "priceChangeH24Pct": -47.111,
-      "basePriceUsd": 1.8063083990892305e-7
-    },
-    {
-      "id": "solana_EMwGNRg8rV58U4ao979DqjKs8DrP6NB2dHta5M9q1YA2",
-      "address": "EMwGNRg8rV58U4ao979DqjKs8DrP6NB2dHta5M9q1YA2",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "SAVPIR / SOL",
-      "baseTokenAddress": "EBJt28HMc6tfDdkZ5oj8vhL6Fu45f5V7CRucSFcUpump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:08Z",
-      "reserveUsd": 1939.0598,
-      "fdvUsd": 4884.381552,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 29.5222604487,
-      "priceChangeH24Pct": 40.219,
-      "basePriceUsd": 0.0000024945048848183714
-    },
-    {
-      "id": "solana_GTNH2U6BrjLm7v3Noejyr68zQLvE9T4jS2GLnWBv6Yir",
-      "address": "GTNH2U6BrjLm7v3Noejyr68zQLvE9T4jS2GLnWBv6Yir",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "RIGBY / SOL",
-      "baseTokenAddress": "2FGVFWuvZqgaRtTB7pQx49WTPdk5SZwYKeVALBL3pump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:47:05Z",
-      "reserveUsd": 2600.8946,
-      "fdvUsd": 11246.335222,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 191.1191451917,
-      "priceChangeH24Pct": 222.047,
-      "basePriceUsd": 0.0000048433864180550586
-    },
-    {
-      "id": "solana_GDLrkKV651XMJLuy4xwKW57xWLuqnf7KBeoRh1Zu21xL",
-      "address": "GDLrkKV651XMJLuy4xwKW57xWLuqnf7KBeoRh1Zu21xL",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "LMAO / SOL",
-      "baseTokenAddress": "DqLBzPuUZP13ixXafhNzAkt8xg5tEAevtqxG3rDapump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:46:54Z",
-      "reserveUsd": 63.9635,
-      "fdvUsd": 154.21788908,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 143.2148480204,
-      "priceChangeH24Pct": -95.573,
-      "basePriceUsd": 7.309807720824435e-8
-    },
-    {
-      "id": "solana_3XtqmCBxKf71PrC76DpL56zuLKYqqe3KCoHZ1HDdavfA",
-      "address": "3XtqmCBxKf71PrC76DpL56zuLKYqqe3KCoHZ1HDdavfA",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "wind / SOL",
-      "baseTokenAddress": "23M9ipJYCF8GSKgxh6791T5MkBhMkWz4kV98HkVHpump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:46:54Z",
-      "reserveUsd": 248.7919,
-      "fdvUsd": 620.1208182,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 869.3224902544,
-      "priceChangeH24Pct": -82.818,
-      "basePriceUsd": 3.100604091387133e-7
-    },
-    {
-      "id": "solana_AKUzenPY5Gwo3ipkMBCn3uj53uJL2sSZYQSTaKK1apuC",
-      "address": "AKUzenPY5Gwo3ipkMBCn3uj53uJL2sSZYQSTaKK1apuC",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "Kimchi / QQQx",
-      "baseTokenAddress": "FCP4vWHzrwAMtJaXPLmms3JVwBCmsu9fRWR2cQw6pump",
-      "quoteTokenAddress": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
-      "poolCreatedAt": "2026-12-07T06:46:52Z",
-      "reserveUsd": 3451.2022,
-      "fdvUsd": 4285.697744,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 1864.9042961918,
-      "priceChangeH24Pct": 35.401,
-      "basePriceUsd": 0.00000442711993846495
-    },
-    {
-      "id": "solana_2nd1vR1mcMcLs1oRp3Vx1sd3EZ1qBq5CkxghBDxCtDpG",
-      "address": "2nd1vR1mcMcLs1oRp3Vx1sd3EZ1qBq5CkxghBDxCtDpG",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "Gubby / SOL",
-      "baseTokenAddress": "92jjodxabH2hbv8mNh6jjsH7ETgrteZfUaM85jkkAV2Y",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:46:52Z",
-      "reserveUsd": 1447.9419,
-      "fdvUsd": 1825.112332,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 109.8633201627,
-      "priceChangeH24Pct": 3.365,
-      "basePriceUsd": 0.0000018251123319271534
-    },
-    {
-      "id": "solana_HTtqWW2suuaiYQLtn2yGd7QzwY6y3vPqQP4ou6bjmWdk",
-      "address": "HTtqWW2suuaiYQLtn2yGd7QzwY6y3vPqQP4ou6bjmWdk",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "lucia / SOL",
-      "baseTokenAddress": "4Uq5ZJ3uwMKdU1MiQVkDNQpMgAACUHbWwnJBD4qspump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:46:44Z",
-      "reserveUsd": 1383.466,
-      "fdvUsd": 1742.787235,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 5.8268234172,
-      "priceChangeH24Pct": 0.26,
-      "basePriceUsd": 0.000001742787234817301
-    },
-    {
-      "id": "solana_9eWgHCM7xxSVM3dN6h7fwiCxSGj1jGR3QGUrVrKQvxp5",
-      "address": "9eWgHCM7xxSVM3dN6h7fwiCxSGj1jGR3QGUrVrKQvxp5",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "att / SOL",
-      "baseTokenAddress": "BHaz7HvaB2VSJhxeNC6FFKvqKjp6UhaviHza1LJHpump",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:46:42Z",
-      "reserveUsd": 71.69,
-      "fdvUsd": 131.71333388,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 227.7770868312,
-      "priceChangeH24Pct": -96.216,
-      "basePriceUsd": 1.189473611611449e-7
-    },
-    {
-      "id": "solana_6uLwJAPTtEggTHztBVZRmkFwWi5gTM6WD1KW2h5895qv",
-      "address": "6uLwJAPTtEggTHztBVZRmkFwWi5gTM6WD1KW2h5895qv",
-      "launchpad": "new",
-      "launchpadLabel": "New",
-      "name": "Next / SOL",
-      "baseTokenAddress": "Ak2FfSzW4G8DGMQ5vpyLK5bsy944KuZosLVZ4asokYYz",
-      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:46:41Z",
-      "reserveUsd": 1493.1209,
-      "fdvUsd": 25076.68153,
-      "marketCapUsd": 0,
-      "volumeH24Usd": 138.9809646685,
-      "priceChangeH24Pct": 0.898,
-      "basePriceUsd": 0.000024999636408625972
-    },
-    {
-      "id": "solana_5cMRa7u6PzN3Nvr98Ra4Tz2Di7NSEoe562weHdz4smtX",
-      "address": "5cMRa7u6PzN3Nvr98Ra4Tz2Di7NSEoe562weHdz4smtX",
+      "id": "solana_5rAVCQ7RUmBMwut8HwZB6mHFs3U8ZBfsptHXY2pRUFW2",
+      "address": "5rAVCQ7RUmBMwut8HwZB6mHFs3U8ZBfsptHXY2pRUFW2",
       "launchpad": "new",
       "launchpadLabel": "New",
       "name": "MCH / SOL",
-      "baseTokenAddress": "5XjUCBw4FXAYFpDTTZBd9pa2zK1SyzShHpeMNsThpump",
+      "baseTokenAddress": "Bs5krs6QyBXsXUJJdqTVJWumJh74kERVNmMXgu7Wpump",
       "quoteTokenAddress": "So11111111111111111111111111111111111111112",
-      "poolCreatedAt": "2026-12-07T06:46:40Z",
-      "reserveUsd": 385.463,
-      "fdvUsd": 956.511905,
+      "poolCreatedAt": "2026-12-07T10:54:14Z",
+      "reserveUsd": 144.6622,
+      "fdvUsd": 341.8014112,
       "marketCapUsd": 0,
-      "volumeH24Usd": 266.9496828405,
-      "priceChangeH24Pct": -73.501,
-      "basePriceUsd": 4.83628086087524e-7
+      "volumeH24Usd": 759.4161552448,
+      "priceChangeH24Pct": -90.808,
+      "basePriceUsd": 1.7090070561156098e-7
+    },
+    {
+      "id": "solana_FtTvcE3iLiU7WvzYXSEs1mAGYRKP4MGs9DQAmtZcCj2U",
+      "address": "FtTvcE3iLiU7WvzYXSEs1mAGYRKP4MGs9DQAmtZcCj2U",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "Hunt / SOL",
+      "baseTokenAddress": "9896S3dzYt551EdQk5MNvJ6BNrgmx6VWg9wscgXapump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:54:09Z",
+      "reserveUsd": 63.5009,
+      "fdvUsd": 174.9288694,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 114.9354382285,
+      "priceChangeH24Pct": -94.993,
+      "basePriceUsd": 8.746443469989789e-8
+    },
+    {
+      "id": "solana_JDrdzrDNmcnmqUpcwfzi2jDAJPLzsUjPUwxgmQ5vMqjy",
+      "address": "JDrdzrDNmcnmqUpcwfzi2jDAJPLzsUjPUwxgmQ5vMqjy",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "GNB / SOL",
+      "baseTokenAddress": "BCYtsUQ3krD33KFzxUwrQaFFagcL4aQifPxTY2zgpump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:54:01Z",
+      "reserveUsd": 735.3897,
+      "fdvUsd": 1856.9895494,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 74.5201514956,
+      "priceChangeH24Pct": -46.957,
+      "basePriceUsd": 9.284947747067137e-7
+    },
+    {
+      "id": "solana_CgENBQrxSSHiAXjV7QxDUmNdLMayCPVgbLg2RU1ZDM7H",
+      "address": "CgENBQrxSSHiAXjV7QxDUmNdLMayCPVgbLg2RU1ZDM7H",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "MILK / SOL",
+      "baseTokenAddress": "G1De3cgvhUcRCuJNgqkE9y1PsvdffTisCJ55cqpFWyEq",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:57Z",
+      "reserveUsd": 1899.7753,
+      "fdvUsd": 1693.751729,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 4176.367528623,
+      "priceChangeH24Pct": -17.962,
+      "basePriceUsd": 0.0000016937517294083545
+    },
+    {
+      "id": "solana_68VdsvtoGbh8p1T3Mo8ta4FXaBqJMK97UTFGZmi82RfS",
+      "address": "68VdsvtoGbh8p1T3Mo8ta4FXaBqJMK97UTFGZmi82RfS",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "GIGACAT / SOL",
+      "baseTokenAddress": "Eqp6S96uxS1bMbi67uRWCimrjLDdCzGGVVkWt5pJpump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:52Z",
+      "reserveUsd": 153.708,
+      "fdvUsd": 245.515926,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 1285.2887202973,
+      "priceChangeH24Pct": -93.017,
+      "basePriceUsd": 1.227579629577949e-7
+    },
+    {
+      "id": "solana_3BT56oanvcUB6tGQVr8J1PvVMQeX1cMCfiAkdzt2mq6N",
+      "address": "3BT56oanvcUB6tGQVr8J1PvVMQeX1cMCfiAkdzt2mq6N",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "MAYHEM / USDC",
+      "baseTokenAddress": "HoCgViHjXDhbX82nSdzk9Xc37iDBcf4FE2LNuXhrpump",
+      "quoteTokenAddress": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "poolCreatedAt": "2026-12-07T10:53:52Z",
+      "reserveUsd": 20733.8467,
+      "fdvUsd": 53794.85206,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 776.4644866619,
+      "priceChangeH24Pct": 569.949,
+      "basePriceUsd": 0.0000268971320071393
+    },
+    {
+      "id": "solana_Ct3nM7NZSzHzAn2sW1dGibJm1xDPV7AGT6FDgJDeM1bx",
+      "address": "Ct3nM7NZSzHzAn2sW1dGibJm1xDPV7AGT6FDgJDeM1bx",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "Capytulation / SOL",
+      "baseTokenAddress": "ANg13pd6Rp1sBs1w9TEz5jEpQ4A6DLiQeyWaexZM9woT",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:51Z",
+      "reserveUsd": 1604.1794,
+      "fdvUsd": 2004.161705998,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 4996.8764781228,
+      "priceChangeH24Pct": -42.555,
+      "basePriceUsd": 0.0000020041617063696647
+    },
+    {
+      "id": "solana_J5QMjP8Rx2Y1WR7wM3fT95vAuzVahPDd4c2XEXqfbq9n",
+      "address": "J5QMjP8Rx2Y1WR7wM3fT95vAuzVahPDd4c2XEXqfbq9n",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "BillGates / ANT",
+      "baseTokenAddress": "54oLNAbH4UCyvErBCtKT2AAtGxhxxogo7SBTXDinpump",
+      "quoteTokenAddress": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+      "poolCreatedAt": "2026-12-07T10:53:46Z",
+      "reserveUsd": 2554.0989,
+      "fdvUsd": 3227.346639,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 88.9706174222,
+      "priceChangeH24Pct": 4.728,
+      "basePriceUsd": 0.000003227346638807899
+    },
+    {
+      "id": "solana_KGjerocJhyyN7jm5ZrT3SnKGsT1Zzaip7SgTo8crpYU",
+      "address": "KGjerocJhyyN7jm5ZrT3SnKGsT1Zzaip7SgTo8crpYU",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "yes / SOL",
+      "baseTokenAddress": "8c7uDtUiTVJ7mr27AWRpby6z3WE6j9xLnRoZSKx1pump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:43Z",
+      "reserveUsd": 1225.5764,
+      "fdvUsd": 3093.925662,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 125.4792068094,
+      "priceChangeH24Pct": -11.472,
+      "basePriceUsd": 0.0000015469628313200124
+    },
+    {
+      "id": "solana_2DiR4kcHJ4nQteiJMH36udQpGovAQidRCwN4hbzSEvH3",
+      "address": "2DiR4kcHJ4nQteiJMH36udQpGovAQidRCwN4hbzSEvH3",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "GETPAID / SOL",
+      "baseTokenAddress": "GG1zS4C8EcjRBrabV8jDxC8H7WBhPmqw1cfPbrmpump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:37Z",
+      "reserveUsd": 1666.5813,
+      "fdvUsd": 4422.21093,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 931.8104788627,
+      "priceChangeH24Pct": 6.16,
+      "basePriceUsd": 0.0000022111054651178842
+    },
+    {
+      "id": "solana_3a7efuJweyjRcDZ8JobtYP9fPPMaFXh5t4XS2GK9chbS",
+      "address": "3a7efuJweyjRcDZ8JobtYP9fPPMaFXh5t4XS2GK9chbS",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "ENDMAS / QBTC",
+      "baseTokenAddress": "JxMPHxZ4RWbToLoYS2oj1LPgBhiY5q8GMybYeybpump",
+      "quoteTokenAddress": "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump",
+      "poolCreatedAt": "2026-12-07T10:53:32Z",
+      "reserveUsd": 1282.0686,
+      "fdvUsd": 1644.693982,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 220.837340373,
+      "priceChangeH24Pct": 28.131,
+      "basePriceUsd": 0.0000016446939820537253
+    },
+    {
+      "id": "solana_7VKnA4cPkEer9yLLsotNLSQhwVjiLvkC64b6VTRggQz1",
+      "address": "7VKnA4cPkEer9yLLsotNLSQhwVjiLvkC64b6VTRggQz1",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "Lone / SOL",
+      "baseTokenAddress": "EqbxqvsFWev7g2VcQUKn335hvYHJrfgXHxUrR4ZApump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:32Z",
+      "reserveUsd": 13.8886,
+      "fdvUsd": 4.18177938,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 1944.2443542668,
+      "priceChangeH24Pct": -99.88,
+      "basePriceUsd": 1.521690134234172e-9
+    },
+    {
+      "id": "solana_47U8wLghoRQPvUoNH8GQV5cSrf4Zkvzx3ZpoxWxv1A6D",
+      "address": "47U8wLghoRQPvUoNH8GQV5cSrf4Zkvzx3ZpoxWxv1A6D",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "QCRAB / SOL",
+      "baseTokenAddress": "4oaddyYVh1PaiZiEaSAEA7einMXSfoZxRYmKnbmdwUQk",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:30Z",
+      "reserveUsd": 1471.2477,
+      "fdvUsd": 1856.84824,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 381.4668651757,
+      "priceChangeH24Pct": 3.06,
+      "basePriceUsd": 0.0000018568482400598488
+    },
+    {
+      "id": "solana_EJZXrLLuKwRFZVKYvYw568d1a2EW59ZqaLYqpDZcki5",
+      "address": "EJZXrLLuKwRFZVKYvYw568d1a2EW59ZqaLYqpDZcki5",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "BROWN / SOL",
+      "baseTokenAddress": "7jnvvYjFb7MhmiE4x74anh76JVSK2wyTSws39Mp3pump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:29Z",
+      "reserveUsd": 1508.9123,
+      "fdvUsd": 1922.983004,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 2725.8480951463,
+      "priceChangeH24Pct": -5.505,
+      "basePriceUsd": 0.0000019229830044493012
+    },
+    {
+      "id": "solana_4KhksMzRK491ZycqsLfhqF4dsM8KeQkyRYBTx7gcqSPN",
+      "address": "4KhksMzRK491ZycqsLfhqF4dsM8KeQkyRYBTx7gcqSPN",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "SMIRKCAT / SOL",
+      "baseTokenAddress": "6mKCCA1NLmaPFujTJd4egoXzp1LW5GrYEwznzvPBpump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:28Z",
+      "reserveUsd": 1381.6832,
+      "fdvUsd": 1744.017407,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 0.1232229708,
+      "priceChangeH24Pct": -0.019,
+      "basePriceUsd": 0.000001744017407194115
+    },
+    {
+      "id": "solana_29W3NfM9xBV62No9XcDdxoAvHXvAPeeHDdooXDpFcSaY",
+      "address": "29W3NfM9xBV62No9XcDdxoAvHXvAPeeHDdooXDpFcSaY",
+      "launchpad": "new",
+      "launchpadLabel": "New",
+      "name": "RICK / SOL",
+      "baseTokenAddress": "CVh71PBUhMrbG37CPRHaobDeGdhL4Tti248en4Khpump",
+      "quoteTokenAddress": "So11111111111111111111111111111111111111112",
+      "poolCreatedAt": "2026-12-07T10:53:27Z",
+      "reserveUsd": 280.7751,
+      "fdvUsd": 708.2361566,
+      "marketCapUsd": 0,
+      "volumeH24Usd": 101.2049948598,
+      "priceChangeH24Pct": -79.751,
+      "basePriceUsd": 3.5411807830272927e-7
     }
   ],
   "thresholds": {
@@ -1071,41 +1082,30 @@
     "alive10k": 10000
   },
   "persistence": {
-    "note": "Age profile of the pools returned by the CoinGecko Pro megafilter (live pools still trading). A launchpad whose active set is almost all under a day old turns its tokens over within hours; a spread across ages means tokens keep trading.",
+    "note": "Age profile of the pools the free API surfaces (pools with recent trading activity). A launchpad whose active set is almost all under a day old turns its tokens over within hours; a spread across ages means tokens keep trading.",
     "ageDistribution": [
       {
         "bucket": "0-1d",
         "count": 743,
-        "pct": 68.73265494912118
+        "pct": 68.66913123844732
       },
       {
         "bucket": "1-7d",
-        "count": 190,
-        "pct": 17.576318223866792
+        "count": 198,
+        "pct": 18.299445471349355
       },
       {
         "bucket": "7-30d",
         "count": 48,
-        "pct": 4.440333024976873
+        "pct": 4.436229205175601
       },
       {
         "bucket": "30d+",
-        "count": 91,
-        "pct": 8.418131359851989
+        "count": 93,
+        "pct": 8.595194085027726
       }
     ],
-    "medianAgeDays": 0.3971002314814815,
-    "pctZeroLiquidity": 29.602220166512488
-  },
-  "requestedWindows": {
-    "window7d": {
-      "from": "2026-11-29T06:46:37.460Z",
-      "to": "2026-12-01T06:46:37.460Z"
-    },
-    "window30d": {
-      "from": "2026-11-06T06:46:37.460Z",
-      "to": "2026-11-08T06:46:37.460Z"
-    }
-  },
-  "cohortsHonored": false
+    "medianAgeDays": 0.5280681828703704,
+    "pctZeroLiquidity": 30.22181146025878
+  }
 }
